@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONNX Runtime Industrial Node</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.16.3/dist/ort.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>ONYX RUNTIME</h1>
+        <div id="status-indicator" class="status idle">SYSTEM IDLE</div>
+    </header>
+
+    <main>
+        <section class="panel">
+            <div class="panel-header"><h2>01 MANUAL INFERENCE</h2></div>
+            <div class="control-group">
+                <input type="file" id="image-upload" accept="image/*">
+                <button id="btn-classify" disabled>INITIATE CLASSIFICATION</button>
+            </div>
+            <div class="workspace">
+                <div class="image-container">
+                    <img id="display-image" src="" style="display:none;">
+                    <div id="placeholder-text">NO SIGNAL</div>
+                </div>
+                <div class="metrics-readout">
+                    <div class="metric"><span class="label">CLASS:</span><span id="res-class" class="value">---</span></div>
+                    <div class="metric"><span class="label">CONFIDENCE:</span><span id="res-conf" class="value">---</span></div>
+                    <div class="metric"><span class="label">LATENCY:</span><span id="res-time" class="value">---</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header"><h2>02 BATCH DATASET TEST</h2></div>
+            <div class="control-group">
+                <label>BATCH SIZE:</label>
+                <input type="number" id="batch-input" min="10" max="100" value="10">
+                <button id="btn-batch">RUN BATCH</button>
+            </div>
+            <div class="batch-stats">
+                <div class="stat-box"><span>AVG CONFIDENCE</span><span id="avg-conf">0.00%</span></div>
+                <div class="stat-box"><span>AVG LATENCY</span><span id="avg-time">0ms</span></div>
+                <div class="stat-box"><span>TOTAL TIME</span><span id="total-time">0ms</span></div>
+            </div>
+            <div id="batch-grid" class="log-terminal"></div>
+        </section>
+    </main>
+
+    <script src="/main.js"></script>
+</body>
+</html>

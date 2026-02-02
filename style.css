@@ -1,0 +1,198 @@
+:root {
+    --bg-color: #e0e0e0;
+    --panel-bg: #f5f5f5;
+    --text-primary: #1a1a1a;
+    --accent: #004d40;
+    --border: 2px solid #333;
+    --font-mono: 'Courier New', Courier, monospace;
+    --font-ui: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    margin: 0;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #000;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+h1 {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Status Indicator */
+.status {
+    font-family: var(--font-mono);
+    font-weight: bold;
+    padding: 5px 10px;
+    border: 1px solid #000;
+}
+.status.idle { background: #ccc; }
+.status.processing { background: #ffeb3b; animation: blink 1s infinite; }
+.status.ready { background: #4caf50; color: white; }
+
+@keyframes blink { 50% { opacity: 0.5; } }
+
+/* Panels */
+.panel {
+    background: var(--panel-bg);
+    border: var(--border);
+    margin-bottom: 20px;
+    padding: 15px;
+}
+
+.panel-header h2 {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    background: #000;
+    color: #fff;
+    display: inline-block;
+    padding: 5px 10px;
+    margin: -15px -15px 15px -15px;
+}
+
+/* Controls */
+.control-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 15px;
+}
+
+button {
+    background: var(--text-primary);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+button:disabled { background: #999; cursor: not-allowed; }
+button:active { transform: translateY(2px); }
+
+input[type="number"], input[type="file"] {
+    font-family: var(--font-mono);
+    padding: 5px;
+    border: 1px solid #333;
+}
+
+/* Workspace (Manual) */
+.workspace {
+    display: flex;
+    gap: 20px;
+}
+
+.image-container {
+    width: 224px;
+    height: 224px;
+    background: #ccc;
+    border: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.image-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+#placeholder-text {
+    font-family: var(--font-mono);
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.metrics-readout {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.metric {
+    background: #000;
+    color: #0f0;
+    font-family: var(--font-mono);
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Batch Stats */
+.batch-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.stat-box {
+    border: 1px solid #000;
+    padding: 10px;
+    text-align: center;
+    font-family: var(--font-mono);
+}
+
+.stat-box span:first-child {
+    display: block;
+    font-size: 0.7rem;
+    color: #666;
+}
+.stat-box span:last-child {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Batch Log Grid */
+.log-terminal {
+    background: #111;
+    color: #eee;
+    font-family: var(--font-mono);
+    height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid #000;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.log-item {
+    background: #222;
+    border: 1px solid #444;
+    padding: 5px;
+    font-size: 0.7rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.log-item img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    margin-bottom: 5px;
+    background: #333;
+}
